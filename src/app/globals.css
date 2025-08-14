@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f8fbfc;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Keep the same light background to avoid black pages on dark OS theme */
+    --background: #f8fbfc;
+    --foreground: #171717;
   }
 }
 
 body {
-  background: var(--background);
+  background: var(--background) !important;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Force Raleway font on all elements */
+* {
+  font-family: var(--font-raleway), "Raleway", system-ui, -apple-system,
+    sans-serif !important;
+}
+
+/* Ensure headings and important text elements use Raleway */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div,
+button,
+input,
+textarea,
+label,
+.text-sm,
+.text-base,
+.text-lg,
+.text-xl,
+.text-2xl,
+.text-3xl {
+  font-family: var(--font-raleway), "Raleway", system-ui, -apple-system,
+    sans-serif !important;
+}
+
+input,
+textarea,
+select {
+  color: #1f2937 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+.font-raleway-normal {
+  font-weight: 400;
+}
+.font-raleway-medium {
+  font-weight: 500;
+}
+.font-raleway-semibold {
+  font-weight: 600;
+}
+.font-raleway-bold {
+  font-weight: 700;
+}
+.font-raleway-extrabold {
+  font-weight: 800;
+}
+.font-raleway-black {
+  font-weight: 900;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.group:hover .gradient-bg {
+  animation-duration: 3s !important;
+}
+
+.gradient-bg {
+  animation: gradientShift 8s ease infinite;
 }
