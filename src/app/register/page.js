@@ -10,6 +10,10 @@ export default function RegisterRoute() {
   const handleRegister = async (username, email, password) => {
     try {
       await authAPI.register(username, email, password)
+      
+      // Dispatch custom event to notify NavBar of auth state change
+      window.dispatchEvent(new Event('authChange'))
+      
       router.push('/')
     } catch (error) {
       throw error

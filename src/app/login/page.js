@@ -10,6 +10,10 @@ export default function LoginRoute() {
   const handleLogin = async (username, password) => {
     try {
       await authAPI.login(username, password)
+      
+      // Dispatch custom event to notify NavBar of auth state change
+      window.dispatchEvent(new Event('authChange'))
+      
       router.push('/')
     } catch (error) {
       throw error

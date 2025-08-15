@@ -27,7 +27,26 @@ export default function NavBar() {
     };
 
     initializeAuth();
-  }, []);
+
+    // Listen for storage changes (when user logs in/out in another tab)
+    const handleStorageChange = () => {
+      setAuth(isAuthenticated());
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+
+    // Also listen for custom auth events
+    const handleAuthChange = () => {
+      setAuth(isAuthenticated());
+    };
+
+    window.addEventListener("authChange", handleAuthChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("authChange", handleAuthChange);
+    };
+  }, [pathname]); // Re-run when pathname changes (after navigation)
 
   const isActive = (href) =>
     pathname === href
